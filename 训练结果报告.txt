@@ -1,0 +1,76 @@
+==========================================================
+基于改进 YOLOv8 的工业零件小目标检测系统 —— 训练结果
+==========================================================
+
+一、训练配置
+----------------------------------------------------------
+数据集：datasets/parts/（真实工业零件数据集，Roboflow CC BY 4.0）
+        train 1143 张 / valid 106 张 / test 42 张
+类别数：6 类
+  0 BoltDefect    缺陷螺栓
+  1 BoltGood      完好螺栓
+  2 ScrewDefect   缺陷螺钉
+  3 ScrewGood     完好螺钉
+  4 WasherDefect  缺陷垫片
+  5 WasherGood    完好垫片
+模型：  YOLOv8-IPS（configs/yolov8_ips.yaml）
+        P2 检测层 + C2f_DCN 可变形卷积 + C2f_EMA 注意力
+训练参数：
+  epochs      30
+  batch       4
+  imgsz       320
+  device      CPU
+  optimizer   SGD (lr0=0.01, cos_lr=True)
+  WISE-IoU    关闭（--no-wise-iou，规避该版本下损失异常）
+  训练耗时    3.020 小时
+
+二、最终评估结果（106 张验证集）
+----------------------------------------------------------
+整体指标：
+  Precision     0.632
+  Recall        0.630
+  mAP@0.5       0.6841
+  mAP@0.5:0.95  0.4512
+  推理速度      74.4 ms/张（CPU，约 13 FPS）
+
+各类别 AP@0.5：
+  BoltDefect    0.310
+  BoltGood      0.539
+  ScrewDefect   0.545
+  ScrewGood     0.887
+  WasherDefect  0.832
+  WasherGood    0.992
+
+三、模型文件
+----------------------------------------------------------
+最佳权重：runs/ips/formal/weights/best.pt（9.96 MB）
+最后权重：runs/ips/formal/weights/last.pt
+
+四、训练产出文件
+----------------------------------------------------------
+runs/ips/formal/
+  weights/best.pt                    最佳模型权重
+  results.csv                        每轮训练指标
+  results.png                        训练曲线
+  BoxPR_curve.png                    P-R 曲线
+  BoxF1_curve.png                    F1 曲线
+  confusion_matrix.png               混淆矩阵
+  val_batch0_pred.jpg                验证集预测可视化
+  train_batch0.jpg                   训练集样本可视化
+  args.yaml                          本次训练参数记录
+
+五、模型使用
+----------------------------------------------------------
+检测单张图片：
+  py detect.py --weights runs/ips/formal/weights/best.pt --source 图片路径 --conf 0.25
+
+启动系统界面：
+  py app.py --weights runs/ips/formal/weights/best.pt
+
+摄像头实时检测：
+  py detect.py --weights runs/ips/formal/weights/best.pt --source 0 --conf 0.25
+
+说明：
+  本次为 CPU 训练，采用 imgsz=320、30 epoch 的轻量配置以适配硬件条件。
+  如需更高精度，可在有 GPU 的环境下使用 imgsz=640、epochs=100~300 重新训练。
+==========================================================

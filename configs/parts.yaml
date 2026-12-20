@@ -1,0 +1,15 @@
+# 工业零件数据集配置 —— 真实数据集（Roboflow, CC BY 4.0）
+# 数据已存放在 part_detection/datasets/parts/ 下，按 train/valid/test 划分
+path: ../datasets/parts
+train: images/train
+val: images/valid
+test: images/test
+
+nc: 6
+names:
+  0: BoltDefect    # 缺陷螺栓
+  1: BoltGood      # 完好螺栓
+  2: ScrewDefect   # 缺陷螺钉
+  3: ScrewGood     # 完好螺钉
+  4: WasherDefect  # 缺陷垫片
+  5: WasherGood    # 完好垫片

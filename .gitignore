@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Logs / caches
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Runtime generated data
+outputs/
+data/*.db
+
+# Large reproducible assets
+datasets/
+yolov8s.pt
+
+# Training runs: keep only the formal best weights and its charts
+runs/*
+!runs/ips/
+runs/ips/*
+!runs/ips/formal/
+runs/ips/formal/weights/*
+!runs/ips/formal/weights/best.pt
+
+# IDE
+.idea/
+.vscode/
